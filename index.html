@@ -1295,7 +1295,7 @@ function go(v){if(location.hash.slice(1)===v)show(v);else location.hash=v}
 let map,heat,marker,sketch,mapIsSketch=false,drawnKey="";
 function initMap(){
   const p=state.place;
-  map=L.map("map",{zoomControl:false,minZoom:4,maxZoom:17}).setView([p.lat,p.lng],13);
+  map=L.map("map",{zoomControl:false,minZoom:6,maxZoom:17}).setView([p.lat,p.lng],13);
   map.createPane("lines").style.zIndex=350;map.getPane("lines").style.pointerEvents="none";
   map.attributionControl.setPrefix(false);
   const base=L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>に色分けを重ねて表示'});
