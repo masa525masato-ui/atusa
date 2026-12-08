@@ -854,12 +854,76 @@ nav button[aria-current="page"]{color:var(--blue);border-bottom-color:var(--blue
 
 .toast{position:fixed;left:var(--gl);right:var(--gr);top:calc(env(safe-area-inset-top, 0px) + 10px);max-width:480px;margin:0 auto;background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;z-index:2000;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 
-@media (min-width:900px){
-  #v-home .wrap{max-width:1000px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
-  #v-home .hero,#v-home .sample,#v-home .ask{grid-column:1/-1}
-  #v-home .side{grid-column:2}
-}
 .side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pc-only,nav .brand,nav .sub{display:none}
+nav button.parent{color:var(--blue);border-bottom-color:var(--blue)}
+
+/* タブレット（縦） */
+@media (min-width:760px) and (max-width:899px){
+  #v-home .wrap{max-width:900px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  #v-home .hero,#v-home .sample,#v-home .ask{grid-column:1/-1}
+}
+
+/* パソコン: 左にメニュー、右に広い画面 */
+@media (min-width:900px){
+  .app{flex-direction:row-reverse}
+  main{min-width:0}
+  nav{display:flex;flex-direction:column;width:228px;gap:4px;padding:18px 12px;border-top:0;border-right:1px solid var(--line);overflow-y:auto}
+  nav .brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+  .brand b{font-size:1.05rem;line-height:1.35;word-break:auto-phrase}
+  .brand small{font-size:.78rem}
+  nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;max-width:none;min-height:52px;padding:0 12px;border-bottom:0;border-radius:12px;font-size:1rem}
+  nav button[aria-current="page"]{background:var(--blue-soft)}
+  nav button.parent{color:#6a7488}
+  nav .sub{display:flex;padding-left:20px;font-size:.92rem;min-height:46px}
+  .badge{position:static;margin-left:auto}
+
+  .wrap{max-width:1080px;padding-block:20px 32px;padding-left:24px;padding-right:24px;gap:16px}
+  .bar{display:flex;padding-left:24px}
+  .bar .back,.bar>span{display:none}
+  .pc-only{display:block}
+
+  #v-home .hero{display:none}
+  #v-home .wrap{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+  #v-home .sample,#v-home .ask{grid-column:1/-1}
+  #v-home .gaugeBox{max-width:370px}
+  #v-home .side{gap:16px}
+  .ask{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .ask p{flex:1 1 18rem}
+  .ask .btnRow{margin:0!important;flex:0 1 24rem}
+  .scenery{height:84px}
+
+  #v-notices .wrap,#v-measures .wrap,#v-nearby .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  #v-notices .wrap>:not(.notice),#v-measures .wrap>.sample,#v-measures .wrap>.state,#v-measures .wrap>.card:not(.sec),#v-measures .wrap>.sec:last-child,#v-nearby .wrap>.sample{grid-column:1/-1}
+  #v-notices .btn{justify-self:start}
+  #v-config .wrap{display:block;columns:2;column-gap:16px}
+  #v-config .card{break-inside:avoid;margin-bottom:16px}
+
+  .week{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+  .week .day{display:flex;flex-direction:column;justify-content:flex-start;text-align:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:12px 8px}
+  .week .day>span{width:100%}
+  .week .day .v{text-align:center}
+
+  #v-map .bar,#v-map .mapNote:empty{display:none}
+  .mapTop{left:20px;right:auto;top:20px;width:370px;margin:0}
+  .legend{top:20px!important;right:20px;max-width:none;font-size:.9rem;padding:8px 14px}
+  .mapBottom{left:20px;right:20px;bottom:28px;max-width:none;margin:0;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none}
+  .mapCtrls{flex-direction:column-reverse;align-items:center;gap:12px;margin:0}
+  .mapNews{width:370px;pointer-events:auto}
+  .toast{left:auto;right:20px;width:420px;margin:0}
+}
+.weekMini,.miniNews{width:100%;text-align:left}
+.weekMini>span{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
+.weekMini i{font-style:normal;text-align:center;background:var(--lb);color:var(--lt);border-radius:10px;padding:6px 0;font-size:.72rem;font-weight:700;line-height:1.5}
+.weekMini i strong{display:block;font-family:var(--num);font-size:1.05rem;color:var(--ink)}
+.miniNews{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.miniNews span:last-child{flex:1;min-width:0}
+.miniNews small{display:block;color:var(--sub);font-size:.78rem}
+@media (hover:hover){
+  nav button:hover,.area:hover,.day:hover,.miniNews:hover{background:var(--blue-soft)}
+  .shortcuts button:hover,button.card:hover{box-shadow:0 8px 24px rgba(30,80,140,.28)}
+  .btn:hover,.chips button:hover,.round:hover,.zoom button:hover{filter:brightness(.94)}
+}
 @media (prefers-reduced-motion:reduce){*{animation-duration:3s!important;transition:none!important}}
 </style>
 
@@ -910,7 +974,11 @@ nav button[aria-current="page"]{color:var(--blue);border-bottom-color:var(--blue
     <section class="view" id="v-nearby" aria-label="周辺の情報" hidden></section>
   </main>
   <nav aria-label="メインメニュー">
+    <div class="brand"><svg width="48" height="48" aria-hidden="true"><use href="#i-sun"/></svg><b>暑さお知らせアプリ</b><small>〜 熱中症を防ごう 〜</small></div>
     <button data-go="home"><svg width="30" height="30"><use href="#i-home"/></svg>ホーム</button>
+    <button class="sub" data-go="measures"><svg width="20" height="25" aria-hidden="true"><use href="#i-drop"/></svg>対策を見る</button>
+    <button class="sub" data-go="weekly"><svg width="22" height="20" aria-hidden="true"><use href="#i-chart"/></svg>週間予報</button>
+    <button class="sub" data-go="nearby"><svg width="24" height="22" aria-hidden="true"><use href="#i-near"/></svg>周辺の情報</button>
     <button data-go="map"><svg width="30" height="30"><use href="#i-map"/></svg>マップ</button>
     <button data-go="notices"><svg width="30" height="30"><use href="#i-bell"/></svg>お知らせ<span class="badge" id="badge" hidden></span></button>
     <button data-go="config"><svg width="30" height="30"><use href="#i-gear"/></svg>設定</button>
@@ -1087,13 +1155,17 @@ function renderHome(){
       <button data-go="measures">${icon("drop",34,42)}対策を見る</button>
       <button data-go="weekly">${icon("chart",40,36)}週間予報</button>
       <button data-go="nearby">${icon("near",44,40)}周辺の情報</button>
-    </div></div>
+    </div>
+    ${ok?`<button class="card pc-only weekMini" data-go="weekly"><b>1週間の暑さ指数（サンプル）</b><span>${d.weekly.map((w,i)=>`<i class="lv${levelOf(w.wbgt)}">${i===0?"今日":"日月火水木金土"[w.date.getDay()]}<strong>${w.wbgt.toFixed(1)}</strong>${LEVELS[levelOf(w.wbgt)].name.replace("厳重警戒","厳重")}</i>`).join("")}</span></button>`:""}
+    <div class="card pc-only"><b>新しいお知らせ（サンプル）</b>${notices.slice(0,2).map(n=>`<button class="miniNews lv${n.lv}" data-go="notices"><span class="dot"></span><span>${esc(n.title)}<small>${n.when}</small></span>${icon("chev",18)}</button>`).join("")}</div>
+    </div>
   </div>
-  <svg class="scenery" viewBox="0 0 400 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 50Q60 15 130 45T270 40T400 30V80H0z" fill="#a8ddc8"/>
-    <path fill="#8cc6e0" d="M150 70V45h12v8h6V30h14v40zm36 0V38h10v32zm14 0V48h16v22zm20 0V35h9v35z"/>
-    <path d="M0 62Q90 42 190 66T400 55V80H0z" fill="#8fd470"/>
-    <g fill="#4caf50"><circle cx="28" cy="52" r="11"/><circle cx="54" cy="60" r="8"/><circle cx="362" cy="50" r="12"/><circle cx="338" cy="60" r="7"/></g>
+  <svg class="scenery" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><path id="hillBack" d="M0 50Q60 15 130 45T270 40T401 50V80H0z" fill="#a8ddc8"/>
+    <g id="hillFront"><path d="M0 62Q90 42 190 66T401 62V80H0z" fill="#8fd470"/><g fill="#4caf50"><circle cx="28" cy="52" r="11"/><circle cx="54" cy="60" r="8"/><circle cx="362" cy="50" r="12"/><circle cx="338" cy="60" r="7"/></g></g></defs>
+    <use href="#hillBack"/><use href="#hillBack" x="400"/><use href="#hillBack" x="800"/>
+    <path fill="#8cc6e0" d="M550 70V45h12v8h6V30h14v40zm36 0V38h10v32zm14 0V48h16v22zm20 0V35h9v35z"/>
+    <use href="#hillFront"/><use href="#hillFront" x="400"/><use href="#hillFront" x="800"/>
   </svg>`;
 }
 
@@ -1171,10 +1243,10 @@ function renderWeekly(){
   const ok=state.status==="ok";
   $("#v-weekly").innerHTML=bar("週間予報")+`<div class="wrap">${ok?`${sampleBar(false)}
    <div class="card sec"><h2>${esc(state.place.label)}の1週間</h2><p style="font-size:.85rem;margin-bottom:8px">その日の最高の暑さ指数です。日にちを押すと対策が出ます。</p>
-   ${state.data.weekly.map((w,i)=>{const lv=levelOf(w.wbgt),md=`${w.date.getMonth()+1}/${w.date.getDate()}`,wd="日月火水木金土"[w.date.getDay()];
+   <div class="week">${state.data.weekly.map((w,i)=>{const lv=levelOf(w.wbgt),md=`${w.date.getMonth()+1}/${w.date.getDate()}`,wd="日月火水木金土"[w.date.getDay()];
      return`<button class="day lv${lv}" data-day="${i}" aria-expanded="${state.openDay===i}"><span class="d">${i===0?"今日":i===1?"明日":md}<br><small>（${wd}）</small></span>
      <span><span class="meter"><i style="width:${Math.max(6,Math.min(100,(w.wbgt-15)/20*100))}%"></i></span><span class="t">最高気温 ${w.temp.toFixed(1)}℃</span></span>
-     <span class="v"><span class="big">${deg(w.wbgt)}</span>${LEVELS[lv].name}</span>${state.openDay===i?`<span class="more">${LEVELS[lv].text}</span>`:""}</button>`}).join("")}</div>`:stateBlock()}</div>`;
+     <span class="v"><span class="big">${deg(w.wbgt)}</span>${LEVELS[lv].name}</span>${state.openDay===i?`<span class="more">${LEVELS[lv].text}</span>`:""}</button>`}).join("")}</div></div>`:stateBlock()}</div>`;
 }
 
 const DIRS=["北","北東","東","南東","南","南西","西","北西"];
@@ -1211,7 +1283,10 @@ function show(v){
   state.view=v;
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);
   const tab=["measures","weekly","nearby"].includes(v)?"home":v;
-  document.querySelectorAll("nav button").forEach(b=>b.dataset.go===tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.toggle("parent",tab!==v&&b.dataset.go===tab);
+    b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");
+  });
   render();$("#v-"+v).scrollTop=0;
 }
 function go(v){if(location.hash.slice(1)===v)show(v);else location.hash=v}
@@ -1268,6 +1343,7 @@ function drawMap(){
 function centerMap(){if(!map)return;if(mapIsSketch)drawSketch();map.setView([state.place.lat,state.place.lng],13)}
 
 /* ========= 操作 ========= */
+const legendFits=()=>window.innerWidth>=900||(window.innerHeight>=720&&settings.size!=="xl");
 function applyDisplay(){
   document.documentElement.style.fontSize={std:"16px",lg:"18px",xl:"20px"}[settings.size];
   document.documentElement.classList.toggle("contrast",settings.contrast);
@@ -1297,7 +1373,7 @@ document.addEventListener("click",e=>{
   if(d.act)return ACTIONS[d.act]();
   if(d.filter){state.filter=d.filter;return render()}
   if(d.notice){const n=notices.find(x=>x.id==d.notice);n.read=true;state.openNotice=state.openNotice===n.id?null:n.id;mem.set("notices",notices);return render()}
-  if(d.size){settings.size=d.size;$("#legend").open=d.size!=="xl"&&window.innerHeight>=720;save();applyDisplay();return render()}
+  if(d.size){settings.size=d.size;save();$("#legend").open=legendFits();applyDisplay();return render()}
   if(d.day!==undefined){state.openDay=state.openDay===+d.day?null:+d.day;return render()}
   if(d.area){const[lat,lng]=d.area.split(",").map(Number);go("map");setTimeout(()=>{map.setView([lat,lng],13);const v=wbgtAt(lat,lng);L.popup({autoPan:false}).setLatLng([lat,lng]).setContent(`<b>${v.toFixed(1)}℃ ${LEVELS[levelOf(v)].name}</b>（サンプル値）`).openOn(map)},80);return}
   if(d.switch){
@@ -1328,7 +1404,7 @@ document.documentElement.lang="ja";
 applyDisplay();
 if(window.L){$("#v-map").hidden=false;initMap();$("#v-map").hidden=true}
 else{$("#map").innerHTML='<p style="padding:200px 24px">地図を読み込めませんでした。通信状況を確認して、開き直してください。</p>';drawMap=()=>{};centerMap=()=>{}}
-if(window.innerHeight<720||settings.size==="xl")$("#legend").open=false;
+$("#legend").open=legendFits();
 show(location.hash.slice(1)||"home");
 if(settings.useLocation)useGps();
 load();
